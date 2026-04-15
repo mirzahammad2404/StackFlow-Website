@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Services — StackFlow Digital Agency</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+.services-full { background: var(--offwhite); }
+.svc-full-grid { display: grid; gap: 60px; margin-top: 72px; }
+.svc-full-item {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+  background: var(--white); border: 1px solid var(--offwhite2);
+  border-radius: 28px; padding: 56px 52px;
+  transition: box-shadow 0.3s;
+}
+.svc-full-item:hover { box-shadow: 0 20px 60px rgba(10,15,30,0.07); }
+.svc-full-item.reverse { direction: rtl; }
+.svc-full-item.reverse > * { direction: ltr; }
+.svc-full-icon {
+  width: 72px; height: 72px; border-radius: 20px;
+  background: var(--cyan-faint); border: 1px solid var(--cyan-mid);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; margin-bottom: 24px;
+}
+.svc-full-item h2 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 32px; font-weight: 800; color: var(--navy);
+  margin-bottom: 16px; letter-spacing: -0.3px;
+}
+.svc-full-item p { font-size: 16px; color: var(--gray); line-height: 1.8; margin-bottom: 24px; }
+.svc-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+.svc-features li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--navy); font-weight: 500; }
+.svc-features li::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); flex-shrink: 0; }
+.svc-price {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--offwhite); border: 1px solid var(--offwhite2);
+  border-radius: 12px; padding: 10px 18px;
+  font-size: 14px; font-weight: 600; color: var(--navy);
+}
+.svc-price span { color: var(--cyan); }
+.svc-visual {
+  background: var(--navy); border-radius: 20px; padding: 36px;
+  display: flex; flex-direction: column; gap: 16px; min-height: 280px; justify-content: center;
+}
+.svc-visual-tag {
+  display: inline-flex; background: var(--cyan-faint); border: 1px solid var(--cyan-mid);
+  border-radius: 8px; padding: 6px 14px; font-size: 12px; color: var(--cyan); font-weight: 600;
+  width: fit-content;
+}
+.svc-visual h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; color: var(--white); }
+.svc-visual p { font-size: 14px; color: var(--gray2); line-height: 1.7; }
+.tech-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.tech-pill {
+  font-size: 12px; font-weight: 600; padding: 5px 13px;
+  border-radius: 100px; background: rgba(255,255,255,0.07);
+  color: var(--gray2); border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* PRICING */
+.pricing { background: var(--navy); }
+.pricing .section-title { color: var(--white); }
+.pricing .section-sub { color: var(--gray2); }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+.pricing-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px; padding: 40px 32px; transition: border-color 0.3s, background 0.3s;
+}
+.pricing-card.featured {
+  background: var(--cyan); border-color: var(--cyan);
+}
+.pricing-card:not(.featured):hover { border-color: rgba(0,194,255,0.3); background: rgba(0,194,255,0.05); }
+.pricing-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); margin-bottom: 16px; }
+.pricing-card.featured .pricing-label { color: var(--navy); opacity: 0.6; }
+.pricing-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+.pricing-card.featured .pricing-name { color: var(--navy); }
+.pricing-desc { font-size: 14px; color: var(--gray2); line-height: 1.6; margin-bottom: 32px; }
+.pricing-card.featured .pricing-desc { color: rgba(10,15,30,0.65); }
+.pricing-features { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+.pricing-features li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--gray2); }
+.pricing-card.featured .pricing-features li { color: var(--navy); }
+.pricing-features li::before { content: '✓'; font-weight: 700; color: var(--cyan); font-size: 13px; }
+.pricing-card.featured .pricing-features li::before { color: var(--navy); }
+.pricing-cta {
+  display: block; text-align: center; padding: 13px;
+  border-radius: 12px; font-size: 14px; font-weight: 700;
+  text-decoration: none; transition: background 0.2s;
+  background: rgba(255,255,255,0.08); color: var(--white);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.pricing-cta:hover { background: rgba(255,255,255,0.14); }
+.pricing-card.featured .pricing-cta { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.pricing-card.featured .pricing-cta:hover { background: var(--navy2); }
+
+@media (max-width: 960px) {
+  .svc-full-item { grid-template-columns: 1fr; padding: 36px 28px; }
+  .svc-full-item.reverse { direction: ltr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-tag"><span>Our Services</span></div>
+  <h1>Everything your business<br>needs to <span>thrive online.</span></h1>
+  <p>Five core services. One focused team. Zero compromises on quality.</p>
+</div>
+
+<!-- SERVICES FULL -->
+<section class="services-full">
+  <div class="svc-full-grid">
+
+    <div class="svc-full-item fade-up">
+      <div>
+        <div class="svc-full-icon">🌐</div>
+        <h2>Web Development</h2>
+        <p>We build fast, modern, fully responsive websites using the MERN stack — built to rank on Google, convert visitors, and scale with your business. Every site we build is unique, clean, and production-ready.</p>
+        <ul class="svc-features">
+          <li>Custom MERN stack development</li>
+          <li>Responsive, mobile-first design</li>
+          <li>SEO-optimised code structure</li>
+          <li>Fast loading — under 2 second target</li>
+          <li>CMS integration if needed</li>
+        </ul>
+        <a href="contact.html" class="btn-primary" style="font-size:14px; padding:12px 26px;">Get a Quote →</a>
+      </div>
+      <div class="svc-visual">
+        <div class="svc-visual-tag">Web Development</div>
+        <h3>Full-stack websites that work as hard as you do.</h3>
+        <p>From landing pages to complex web apps — built with React, Node.js, Express & MongoDB.</p>
+        <div class="tech-pills">
+          <span class="tech-pill">React</span><span class="tech-pill">Node.js</span>
+          <span class="tech-pill">MongoDB</span><span class="tech-pill">Express</span>
+          <span class="tech-pill">Next.js</span><span class="tech-pill">Tailwind</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-full-item reverse fade-up stagger-1">
+      <div>
+        <div class="svc-full-icon">📱</div>
+        <h2>App Development</h2>
+        <p>Cross-platform mobile apps that look native, feel smooth, and perform flawlessly on both iOS and Android. We build apps that users actually enjoy using — and that help your business run better.</p>
+        <ul class="svc-features">
+          <li>iOS & Android from a single codebase</li>
+          <li>Clean, intuitive UI/UX design</li>
+          <li>API and backend integration</li>
+          <li>Push notifications & analytics</li>
+          <li>App Store submission support</li>
+        </ul>
+        <a href="contact.html" class="btn-primary" style="font-size:14px; padding:12px 26px;">Get a Quote →</a>
+      </div>
+      <div class="svc-visual">
+        <div class="svc-visual-tag">App Development</div>
+        <h3>Apps that work on every device, for every user.</h3>
+        <p>Built with React Native for seamless cross-platform performance and native-level user experience.</p>
+        <div class="tech-pills">
+          <span class="tech-pill">React Native</span><span class="tech-pill">Expo</span>
+          <span class="tech-pill">Firebase</span><span class="tech-pill">REST APIs</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-full-item fade-up stagger-2">
+      <div>
+        <div class="svc-full-icon">🛍️</div>
+        <h2>Shopify Store Design</h2>
+        <p>Your Shopify store is your storefront to the world. We design stores that are beautiful, fast, and built to sell — with every detail optimised to reduce bounce and increase conversions.</p>
+        <ul class="svc-features">
+          <li>Custom theme design & development</li>
+          <li>Product page optimisation</li>
+          <li>Mobile-first checkout experience</li>
+          <li>Payment & shipping setup</li>
+          <li>Speed & performance optimisation</li>
+        </ul>
+        <a href="contact.html" class="btn-primary" style="font-size:14px; padding:12px 26px;">Get a Quote →</a>
+      </div>
+      <div class="svc-visual">
+        <div class="svc-visual-tag">Shopify</div>
+        <h3>Stores that look premium and sell on autopilot.</h3>
+        <p>From zero to a fully functional, beautifully designed Shopify store — ready to take orders from day one.</p>
+        <div class="tech-pills">
+          <span class="tech-pill">Shopify</span><span class="tech-pill">Liquid</span>
+          <span class="tech-pill">Custom Themes</span><span class="tech-pill">SEO</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-full-item reverse fade-up stagger-3">
+      <div>
+        <div class="svc-full-icon">📈</div>
+        <h2>Digital Marketing</h2>
+        <p>Growing a business online is more than just posting content. We build full digital marketing strategies — from SEO and paid ads to social media management — that generate real, measurable results.</p>
+        <ul class="svc-features">
+          <li>Search Engine Optimisation (SEO)</li>
+          <li>Meta & Google paid ads management</li>
+          <li>Social media strategy & management</li>
+          <li>Email marketing campaigns</li>
+          <li>Monthly analytics & reporting</li>
+        </ul>
+        <a href="contact.html" class="btn-primary" style="font-size:14px; padding:12px 26px;">Get a Quote →</a>
+      </div>
+      <div class="svc-visual">
+        <div class="svc-visual-tag">Digital Marketing</div>
+        <h3>More traffic. More leads. More revenue.</h3>
+        <p>Data-driven marketing strategies tailored to your industry, audience, and growth goals.</p>
+        <div class="tech-pills">
+          <span class="tech-pill">SEO</span><span class="tech-pill">Google Ads</span>
+          <span class="tech-pill">Meta Ads</span><span class="tech-pill">Analytics</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-full-item fade-up stagger-4">
+      <div>
+        <div class="svc-full-icon">🎬</div>
+        <h2>Video Editing</h2>
+        <p>In a world of short attention spans, video is king. We create scroll-stopping content — from high-quality brand videos to fast-paced reels and ad creatives — that tells your story and drives action.</p>
+        <ul class="svc-features">
+          <li>Instagram & TikTok reels editing</li>
+          <li>Brand & promotional videos</li>
+          <li>Ad creative production</li>
+          <li>Subtitles, captions & motion text</li>
+          <li>Colour grading & sound design</li>
+        </ul>
+        <a href="contact.html" class="btn-primary" style="font-size:14px; padding:12px 26px;">Get a Quote →</a>
+      </div>
+      <div class="svc-visual">
+        <div class="svc-visual-tag">Video Editing</div>
+        <h3>Content that stops the scroll and gets results.</h3>
+        <p>Engaging video content for every platform — Instagram, TikTok, YouTube, LinkedIn, and beyond.</p>
+        <div class="tech-pills">
+          <span class="tech-pill">Premiere Pro</span><span class="tech-pill">After Effects</span>
+          <span class="tech-pill">CapCut</span><span class="tech-pill">DaVinci</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="section-tag">Transparent pricing</div>
+  <h2 class="section-title fade-up">Simple, honest packages.</h2>
+  <p class="section-sub fade-up stagger-1">No hidden fees. No surprises. Every project starts with a free consultation to scope out the exact right fit for your budget.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card fade-up stagger-1">
+      <div class="pricing-label">Starter</div>
+      <div class="pricing-name">Launch Package</div>
+      <div class="pricing-desc">Perfect for new businesses that need to establish their online presence fast.</div>
+      <ul class="pricing-features">
+        <li>1 Service of your choice</li>
+        <li>Up to 5 pages / screens</li>
+        <li>2 rounds of revisions</li>
+        <li>7–14 day delivery</li>
+        <li>1 month post-launch support</li>
+      </ul>
+      <a href="contact.html" class="pricing-cta">Get Started →</a>
+    </div>
+    <div class="pricing-card featured fade-up stagger-2">
+      <div class="pricing-label">Most Popular</div>
+      <div class="pricing-name">Growth Package</div>
+      <div class="pricing-desc">For businesses ready to scale — combining development with marketing for full impact.</div>
+      <ul class="pricing-features">
+        <li>2–3 Services bundled</li>
+        <li>Unlimited pages / screens</li>
+        <li>Unlimited revisions</li>
+        <li>14–21 day delivery</li>
+        <li>3 months post-launch support</li>
+        <li>Monthly performance report</li>
+      </ul>
+      <a href="contact.html" class="pricing-cta">Get Started →</a>
+    </div>
+    <div class="pricing-card fade-up stagger-3">
+      <div class="pricing-label">Enterprise</div>
+      <div class="pricing-name">Full-Stack Partner</div>
+      <div class="pricing-desc">A dedicated agency partnership for businesses that want everything handled end-to-end.</div>
+      <ul class="pricing-features">
+        <li>All 5 services included</li>
+        <li>Dedicated project manager</li>
+        <li>Priority turnaround</li>
+        <li>Custom timeline</li>
+        <li>Ongoing retainer available</li>
+        <li>Weekly strategy calls</li>
+      </ul>
+      <a href="contact.html" class="pricing-cta">Let's Talk →</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="shared.js"></script>
+<script>renderNav('Services'); renderFooter();</script>
+</body>
+</html>

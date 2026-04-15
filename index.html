@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>StackFlow — Digital Agency | We Build Brands That Mean Business</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  background: var(--navy); padding: 130px 6% 90px;
+  position: relative; overflow: hidden;
+}
+.hero-glow1 {
+  position: absolute; width: 700px; height: 700px;
+  border-radius: 50%; top: -200px; right: -120px;
+  background: radial-gradient(circle, rgba(0,194,255,0.11) 0%, transparent 68%);
+  pointer-events: none;
+}
+.hero-glow2 {
+  position: absolute; width: 500px; height: 500px;
+  border-radius: 50%; bottom: -150px; left: 5%;
+  background: radial-gradient(circle, rgba(123,97,255,0.09) 0%, transparent 68%);
+  pointer-events: none;
+}
+.hero-dots {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 42px 42px; pointer-events: none;
+}
+.hero-content { position: relative; z-index: 2; max-width: 740px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: rgba(0,194,255,0.09); border: 1px solid rgba(0,194,255,0.22);
+  border-radius: 100px; padding: 7px 18px; margin-bottom: 36px;
+}
+.badge-pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.35} }
+.hero-badge-text { font-size: 12px; color: var(--cyan); font-weight: 600; letter-spacing: 0.06em; }
+.hero h1 {
+  font-size: clamp(46px, 6.5vw, 84px);
+  font-weight: 800; color: var(--white); letter-spacing: -1.5px;
+  line-height: 1.02; margin-bottom: 26px;
+}
+.hero h1 .cyan { color: var(--cyan); }
+.hero-sub {
+  font-size: 18px; color: var(--gray2); line-height: 1.8;
+  max-width: 530px; margin-bottom: 48px; font-weight: 400;
+}
+.hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.hero-scroll {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 9px;
+  color: rgba(255,255,255,0.3); font-size: 11px; letter-spacing: 0.12em;
+  animation: scrollBounce 2.2s infinite;
+}
+@keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0)} 55%{transform:translateX(-50%) translateY(7px)} }
+.hero-scroll-line { width: 1px; height: 38px; background: linear-gradient(to bottom, rgba(0,194,255,0.6), transparent); }
+
+/* ── STATS ── */
+.stats-bar {
+  background: var(--navy2);
+  display: grid; grid-template-columns: repeat(4, 1fr);
+}
+.stat-cell {
+  padding: 40px 24px; text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.stat-cell:last-child { border-right: none; }
+.stat-number {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 52px; font-weight: 800; color: var(--cyan);
+  line-height: 1; margin-bottom: 10px;
+}
+.stat-desc { font-size: 13px; color: var(--gray); letter-spacing: 0.04em; }
+
+/* ── SERVICES PREVIEW ── */
+.services-preview { background: var(--offwhite); }
+.services-preview-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 56px; flex-wrap: wrap; gap: 20px;
+}
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.svc-card {
+  background: var(--white); border: 1px solid var(--offwhite2);
+  border-radius: 22px; padding: 36px 30px;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  position: relative; overflow: hidden;
+}
+.svc-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--purple));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.35s;
+}
+.svc-card:hover { transform: translateY(-7px); box-shadow: 0 24px 64px rgba(10,15,30,0.09); border-color: transparent; }
+.svc-card:hover::after { transform: scaleX(1); }
+.svc-icon {
+  width: 54px; height: 54px; border-radius: 15px;
+  background: var(--cyan-faint); border: 1px solid var(--cyan-mid);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin-bottom: 22px;
+}
+.svc-card h3 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 21px; font-weight: 700; margin-bottom: 12px; color: var(--navy);
+}
+.svc-card p { font-size: 14px; color: var(--gray); line-height: 1.75; margin-bottom: 22px; }
+.svc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.svc-tag {
+  font-size: 11px; font-weight: 600; padding: 4px 11px;
+  border-radius: 100px; background: var(--offwhite); color: var(--navy);
+  border: 1px solid var(--offwhite2);
+}
+.svc-cta-card {
+  background: var(--navy); border: none;
+  display: flex; flex-direction: column; justify-content: center; gap: 18px;
+}
+.svc-cta-card h3 { color: var(--white); font-size: 22px; }
+.svc-cta-card p { color: var(--gray2); }
+
+/* ── PROCESS ── */
+.process { background: var(--navy); }
+.process .section-title { color: var(--white); }
+.process .section-sub { color: var(--gray2); }
+.process-steps {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 64px;
+}
+.process-step {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px; padding: 36px 28px; position: relative;
+  transition: background 0.3s, border-color 0.3s;
+}
+.process-step:hover { background: rgba(0,194,255,0.05); border-color: rgba(0,194,255,0.2); }
+.step-num {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 48px; font-weight: 800; color: rgba(0,194,255,0.15);
+  line-height: 1; margin-bottom: 20px;
+}
+.process-step h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+.process-step p { font-size: 14px; color: var(--gray); line-height: 1.7; }
+
+/* ── TESTIMONIALS PREVIEW ── */
+.testi-preview { background: var(--offwhite); }
+.testi-preview-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 52px; flex-wrap: wrap; gap: 20px; }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.testi-card {
+  background: var(--white); border: 1px solid var(--offwhite2);
+  border-radius: 22px; padding: 30px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.testi-card:hover { transform: translateY(-5px); box-shadow: 0 18px 52px rgba(10,15,30,0.08); }
+.testi-flag { font-size: 20px; margin-bottom: 12px; }
+.testi-stars { color: #FFB800; font-size: 13px; letter-spacing: 2px; margin-bottom: 14px; }
+.testi-text { font-size: 15px; color: var(--navy); line-height: 1.75; margin-bottom: 24px; font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-av {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bricolage Grotesque', sans-serif; font-size: 14px; font-weight: 700; color: var(--white);
+  flex-shrink: 0;
+}
+.testi-info h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 700; color: var(--navy); }
+.testi-info p { font-size: 12px; color: var(--gray); }
+
+/* ── CTA BANNER ── */
+.cta-banner {
+  background: var(--cyan); padding: 80px 6%;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 32px; flex-wrap: wrap;
+}
+.cta-banner h2 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(28px, 3.5vw, 46px); font-weight: 800;
+  color: var(--navy); max-width: 540px; letter-spacing: -0.5px;
+}
+.cta-banner-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-dark {
+  background: var(--navy); color: var(--white);
+  padding: 14px 32px; border-radius: 100px; border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: background 0.2s;
+}
+.btn-dark:hover { background: var(--navy2); }
+.btn-outline-dark {
+  background: transparent; color: var(--navy);
+  border: 2px solid var(--navy); padding: 14px 32px; border-radius: 100px;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 600;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-outline-dark:hover { background: var(--navy); color: var(--white); }
+
+@media (max-width: 960px) {
+  .services-grid, .testi-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .cta-banner { flex-direction: column; text-align: center; }
+  .cta-banner-actions { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .process-steps { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="badge-pulse"></div>
+      <span class="hero-badge-text">Now taking new clients — Let's talk</span>
+    </div>
+    <h1>We build brands<br>that mean <span class="cyan">business.</span></h1>
+    <p class="hero-sub">StackFlow is a full-service digital agency — web development, apps, Shopify stores, marketing, and video. Everything you need to launch and grow online.</p>
+    <div class="hero-actions">
+      <a href="contact.html" class="btn-primary">Start a Project →</a>
+      <a href="services.html" class="btn-ghost">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-cell fade-up">
+    <div class="stat-number" data-target="50">0</div>
+    <div class="stat-desc">Projects Delivered</div>
+  </div>
+  <div class="stat-cell fade-up stagger-1">
+    <div class="stat-number" data-target="30">0</div>
+    <div class="stat-desc">Happy Clients</div>
+  </div>
+  <div class="stat-cell fade-up stagger-2">
+    <div class="stat-number" data-target="5">0</div>
+    <div class="stat-desc">Services Offered</div>
+  </div>
+  <div class="stat-cell fade-up stagger-3">
+    <div class="stat-number" data-target="100">0</div>
+    <div class="stat-desc">% Client Satisfaction</div>
+  </div>
+</div>
+
+<!-- SERVICES PREVIEW -->
+<section class="services-preview" id="services">
+  <div class="services-preview-header">
+    <div>
+      <div class="section-tag">What we do</div>
+      <h2 class="section-title fade-up">Five ways we grow<br>your business online.</h2>
+    </div>
+    <a href="services.html" class="btn-navy fade-up">View All Services →</a>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card fade-up stagger-1">
+      <div class="svc-icon">🌐</div>
+      <h3>Web Development</h3>
+      <p>Fast, modern, responsive websites built to convert visitors into customers using the MERN stack.</p>
+      <div class="svc-tags"><span class="svc-tag">React</span><span class="svc-tag">Node.js</span><span class="svc-tag">Next.js</span></div>
+    </div>
+    <div class="svc-card fade-up stagger-2">
+      <div class="svc-icon">📱</div>
+      <h3>App Development</h3>
+      <p>Cross-platform mobile apps that users love — built for iOS, Android, and everything in between.</p>
+      <div class="svc-tags"><span class="svc-tag">React Native</span><span class="svc-tag">iOS</span><span class="svc-tag">Android</span></div>
+    </div>
+    <div class="svc-card fade-up stagger-3">
+      <div class="svc-icon">🛍️</div>
+      <h3>Shopify Stores</h3>
+      <p>Beautifully designed, conversion-optimised Shopify stores that look premium and sell effortlessly.</p>
+      <div class="svc-tags"><span class="svc-tag">Design</span><span class="svc-tag">Setup</span><span class="svc-tag">Optimisation</span></div>
+    </div>
+    <div class="svc-card fade-up stagger-4">
+      <div class="svc-icon">📈</div>
+      <h3>Digital Marketing</h3>
+      <p>Data-driven strategies that grow your audience, build your brand, and turn traffic into revenue.</p>
+      <div class="svc-tags"><span class="svc-tag">SEO</span><span class="svc-tag">Social Ads</span><span class="svc-tag">Content</span></div>
+    </div>
+    <div class="svc-card fade-up stagger-5">
+      <div class="svc-icon">🎬</div>
+      <h3>Video Editing</h3>
+      <p>Scroll-stopping content — from brand films to viral reels — that tells your story and drives engagement.</p>
+      <div class="svc-tags"><span class="svc-tag">Reels</span><span class="svc-tag">Ad Videos</span><span class="svc-tag">Brand Films</span></div>
+    </div>
+    <div class="svc-card svc-cta-card fade-up stagger-6">
+      <h3>Not sure where to start?</h3>
+      <p>Book a free consultation call and we'll figure out exactly what your business needs.</p>
+      <a href="contact.html" class="btn-primary" style="font-size:14px; padding:12px 26px;">Book a Free Call →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="section-tag">How we work</div>
+  <h2 class="section-title fade-up">From idea to launch<br>in <span style="color:var(--cyan)">4 simple steps.</span></h2>
+  <p class="section-sub fade-up stagger-1">A clear, collaborative process so you always know what's happening and when.</p>
+  <div class="process-steps">
+    <div class="process-step fade-up stagger-1">
+      <div class="step-num">01</div>
+      <h3>Discovery Call</h3>
+      <p>We listen. You tell us your goals, timeline, and budget. We ask the right questions to understand exactly what you need.</p>
+    </div>
+    <div class="process-step fade-up stagger-2">
+      <div class="step-num">02</div>
+      <h3>Proposal & Plan</h3>
+      <p>We send a clear proposal — scope, timeline, pricing. No surprises. No hidden fees. You approve before we start.</p>
+    </div>
+    <div class="process-step fade-up stagger-3">
+      <div class="step-num">03</div>
+      <h3>Build & Review</h3>
+      <p>We build your project with regular check-ins. You review, give feedback, and we refine until it's perfect.</p>
+    </div>
+    <div class="process-step fade-up stagger-4">
+      <div class="step-num">04</div>
+      <h3>Launch & Support</h3>
+      <p>We go live together. We handle the technical side and stay available post-launch to make sure everything runs smoothly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS PREVIEW -->
+<section class="testi-preview">
+  <div class="testi-preview-header">
+    <div>
+      <div class="section-tag">Client love</div>
+      <h2 class="section-title fade-up">What our clients say.</h2>
+    </div>
+    <a href="testimonials.html" class="btn-navy fade-up">See All Reviews →</a>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card fade-up stagger-1">
+      <div class="testi-flag">🇺🇸</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"StackFlow built our SaaS landing page in record time. Clean code, great design, and they actually understood our product. Highly recommend."</p>
+      <div class="testi-author">
+        <div class="testi-av" style="background:#00C2FF; color:#0A0F1E;">JM</div>
+        <div class="testi-info"><h4>Jake Morrison</h4><p>CEO, LaunchPad Co. — New York, USA</p></div>
+      </div>
+    </div>
+    <div class="testi-card fade-up stagger-2">
+      <div class="testi-flag">🇦🇪</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Our Shopify store was completely transformed. Sales increased 40% in the first month. StackFlow delivered beyond what we expected."</p>
+      <div class="testi-author">
+        <div class="testi-av" style="background:#7B61FF;">AR</div>
+        <div class="testi-info"><h4>Ahmed Al-Rashidi</h4><p>Founder, LuxeStore — Dubai, UAE</p></div>
+      </div>
+    </div>
+    <div class="testi-card fade-up stagger-3">
+      <div class="testi-flag">🇬🇧</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The app they delivered for our logistics startup was flawless. Professional team, transparent communication, and delivered on time."</p>
+      <div class="testi-author">
+        <div class="testi-av" style="background:#1D9E75;">OC</div>
+        <div class="testi-info"><h4>Oliver Clarke</h4><p>CTO, SwiftMove — London, UK</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>Ready to build something great? Let's talk.</h2>
+  <div class="cta-banner-actions">
+    <a href="contact.html" class="btn-dark">Start a Project →</a>
+    <a href="mailto:stackflowofficial@gmail.com" class="btn-outline-dark">Email Us Directly</a>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="shared.js"></script>
+<script>
+  renderNav('Home');
+  renderFooter();
+
+  // Counter animation
+  function animateCounters() {
+    document.querySelectorAll('.stat-number').forEach(el => {
+      const target = parseInt(el.dataset.target);
+      let current = 0;
+      const increment = target / 55;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = Math.floor(current) + '+';
+      }, 22);
+    });
+  }
+  const statsBar = document.querySelector('.stats-bar');
+  const statsObs = new IntersectionObserver((e) => {
+    if (e[0].isIntersecting) { animateCounters(); statsObs.disconnect(); }
+  }, { threshold: 0.3 });
+  if (statsBar) statsObs.observe(statsBar);
+</script>
+</body>
+</html>

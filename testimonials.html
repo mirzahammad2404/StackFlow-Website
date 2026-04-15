@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Client Reviews — StackFlow Digital Agency</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+.testi-all { background: var(--offwhite); }
+.testi-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 48px; }
+.filter-btn {
+  padding: 9px 20px; border-radius: 100px;
+  border: 1.5px solid var(--offwhite2); background: var(--white);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; color: var(--gray);
+}
+.filter-btn:hover, .filter-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.testi-masonry { columns: 3; gap: 20px; }
+.testi-item {
+  break-inside: avoid; margin-bottom: 20px;
+  background: var(--white); border: 1px solid var(--offwhite2);
+  border-radius: 22px; padding: 32px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.testi-item:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(10,15,30,0.08); }
+.testi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.testi-country { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--gray); font-weight: 600; }
+.testi-country-flag { font-size: 18px; }
+.testi-service {
+  font-size: 11px; font-weight: 700; padding: 4px 11px;
+  border-radius: 100px; background: var(--cyan-faint);
+  color: var(--cyan); border: 1px solid var(--cyan-mid);
+}
+.testi-stars { color: #FFB800; font-size: 13px; letter-spacing: 1.5px; margin-bottom: 14px; }
+.testi-quote { font-size: 15px; color: var(--navy); line-height: 1.75; margin-bottom: 22px; font-style: italic; }
+.testi-author-row { display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--offwhite2); }
+.t-av {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bricolage Grotesque', sans-serif; font-size: 14px; font-weight: 800;
+  color: var(--white); flex-shrink: 0;
+}
+.t-av-info h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 14px; font-weight: 700; color: var(--navy); }
+.t-av-info p { font-size: 12px; color: var(--gray); }
+
+/* STATS ROW */
+.review-stats { background: var(--navy); padding: 72px 6%; }
+.review-stats-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.rs-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px; padding: 32px 24px; text-align: center;
+}
+.rs-num {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 48px; font-weight: 800; color: var(--cyan); margin-bottom: 8px;
+}
+.rs-label { font-size: 14px; color: var(--gray); }
+
+@media (max-width: 960px) {
+  .testi-masonry { columns: 1; }
+  .review-stats-inner { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-tag"><span>Client Reviews</span></div>
+  <h1>Real clients.<br><span>Real results.</span></h1>
+  <p>From startups to established brands across the USA, UAE, UK, Canada and beyond — here's what our clients say about working with StackFlow.</p>
+</div>
+
+<!-- REVIEW STATS -->
+<div class="review-stats">
+  <div class="review-stats-inner">
+    <div class="rs-card fade-up"><div class="rs-num">30+</div><div class="rs-label">Happy Clients</div></div>
+    <div class="rs-card fade-up stagger-1"><div class="rs-num">5.0</div><div class="rs-label">Average Rating</div></div>
+    <div class="rs-card fade-up stagger-2"><div class="rs-num">8+</div><div class="rs-label">Countries Served</div></div>
+    <div class="rs-card fade-up stagger-3"><div class="rs-num">100%</div><div class="rs-label">Would Recommend</div></div>
+  </div>
+</div>
+
+<!-- ALL TESTIMONIALS -->
+<section class="testi-all">
+  <div class="section-tag">What clients say</div>
+  <h2 class="section-title fade-up">Client stories from<br>around the world.</h2>
+
+  <div class="testi-filter fade-up stagger-1">
+    <button class="filter-btn active" onclick="filterTestis('all', this)">All Reviews</button>
+    <button class="filter-btn" onclick="filterTestis('web', this)">Web Dev</button>
+    <button class="filter-btn" onclick="filterTestis('app', this)">App Dev</button>
+    <button class="filter-btn" onclick="filterTestis('shopify', this)">Shopify</button>
+    <button class="filter-btn" onclick="filterTestis('marketing', this)">Marketing</button>
+    <button class="filter-btn" onclick="filterTestis('video', this)">Video</button>
+  </div>
+
+  <div class="testi-masonry" id="testi-container">
+
+    <div class="testi-item fade-up" data-service="web">
+      <div class="testi-top">
+        <div class="testi-country"><span class="testi-country-flag">🇺🇸</span> USA</div>
+        <span class="testi-service">Web Dev</span>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"StackFlow built our SaaS landing page and dashboard in under 3 weeks. The code is clean, the design is sharp, and they genuinely understood our product vision. Will definitely work with them again."</p>
+      <div class="testi-author-row">
+        <div class="t-av" style="background:#00C2FF; color:#0A0F1E;">JM</div>
+        <div class="t-av-info"><h4>Jake Morrison</h4><p>CEO, LaunchPad Co. — New York, USA</p></div>
+      </div>
+    </div>
+
+    <div class="testi-item fade-up stagger-1" data-service="shopify">
+      <div class="testi-top">
+        <div class="testi-country"><span class="testi-country-flag">🇦🇪</span> UAE</div>
+        <span class="testi-service">Shopify</span>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Our Shopify store completely transformed after StackFlow redesigned it. Sales increased 40% in the first month. The store looks like a luxury brand now. Completely exceeded expectations."</p>
+      <div class="testi-author-row">
+        <div class="t-av" style="background:#7B61FF;">AR</div>
+        <div class="t-av-info"><h4>Ahmed Al-Rashidi</h4><p>Founder, LuxeStore — Dubai, UAE</p></div>
+      </div>
+    </div>
+
+    <div class="testi-item fade-up stagger-2" data-service="app">
+      <div class="testi-top">
+        <div class="testi-country"><span class="testi-country-flag">🇬🇧</span> UK</div>
+        <span class="testi-service">App Dev</span>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"The logistics app StackFlow built for us is flawless. Communication was transparent the whole way through, delivery was on time, and the quality genuinely exceeded what we expected for the budget."</p>
+      <div class="testi-author-row">
+        <div class="t-av" style="background:#1D9E75;">OC</div>
+        <div class="t-av-info"><h4>Oliver Clarke</h4><p>CTO, SwiftMove — London, UK</p></div>
+      </div>
+    </div>
+
+    <div class="testi-item fade-up stagger-1" data-service="marketing">
+      <div class="testi-top">
+        <div class="testi-country"><span class="testi-country-flag">🇨🇦</span> Canada</div>
+        <span class="testi-service">Marketing</span>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"StackFlow ran our Instagram and paid ads for 3 months. Our following went from 800 to 11,000. More importantly, our online sales doubled. These guys know exactly what they're doing."</p>
+      <div class="testi-author-row">
+        <div class="t-av" style="background:#D85A30;">ST</div>
+        <div class="t-av-info"><h4>Sarah Thompson</h4><p>Owner, GlowSkin Studio — Toronto, Canada</p></div>
+      </div>
+    </div>
+
+    <div class="testi-item fade-up stagger-2" data-service="video">
+      <div class="testi-top">
+        <div class="testi-country"><span class="testi-country-flag">🇦🇪</span> UAE</div>
+        <span class="testi-service">Video</span>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"The brand video StackFlow produced for our perfume line was stunning. It went viral on Instagram — 200k views in 5 days. We've had more inquiries in one week than we did all last quarter."</p>
+      <div class="testi-author-row">
+        <div class="t-av" style="background:#BA7517;">LH</div>
+        <div class="t-av-info"><h4>Layla Hassan</h4><p>Founder, Lumière Parfums — Abu Dhabi, UAE</p></div>
+      </div>
+    </div>
+
+    <div class="testi-item fade-up stagger-3" data-service="web">
+      <div class="testi-top">
+        <div class="testi-country"><span class="testi-country-flag">🇺🇸</span> USA</div>
+        <span class="testi-service">Web Dev</span>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"We needed a complete rebrand and new website for our real estate firm. StackFlow delivered something we're genuinely proud to show clients. Professional, responsive, and fast."</p>
+      <div class="testi-author-row">
+        <div class="t-av" style="background:#534AB7;">MW</div>
+        <div class="t-av-info"><h4>Marcus Williams</h4><p>Director, Pinnacle Realty — Miami, USA</p></div>
+      </div>
+    </div>
+
+    <div class="testi-item fade-up stagger-1" data-service="shopify">
+      <div class="testi-top">
+        <div class="testi-country"><span class="testi-country-flag">🇦🇺</span> Australia</div>
+        <span class="testi-service">Shopify</span>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"From zero to a fully live Shopify store in 10 days. The checkout is smooth, the design is clean, and my customers keep telling me how much they love the experience. Couldn't be happier."</p>
+      <div class="testi-author-row">
+        <div class="t-av" style="background:#0F6E56;">EB</div>
+        <div class="t-av-info"><h4>Emma Browning</h4><p>Founder, NaturalNest — Sydney, Australia</p></div>
+      </div>
+    </div>
+
+    <div class="testi-item fade-up stagger-2" data-service="app">
+      <div class="testi-top">
+        <div class="testi-country"><span class="testi-country-flag">🇵🇰</span> Pakistan</div>
+        <span class="testi-service">App Dev</span>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"StackFlow built our food delivery app for Lahore market. On time, on budget, and the UI is better than apps from agencies charging 5x more. Absolutely the best decision we made this year."</p>
+      <div class="testi-author-row">
+        <div class="t-av" style="background:#00C2FF; color:#0A0F1E;">FK</div>
+        <div class="t-av-info"><h4>Farhan Khawar</h4><p>CEO, QuickBite — Lahore, Pakistan</p></div>
+      </div>
+    </div>
+
+    <div class="testi-item fade-up stagger-3" data-service="marketing">
+      <div class="testi-top">
+        <div class="testi-country"><span class="testi-country-flag">🇩🇪</span> Germany</div>
+        <span class="testi-service">Marketing</span>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"We hired StackFlow for a 6-month SEO and content strategy. By month 4, we were ranking on page 1 for our core keywords. The ROI has been remarkable. They know what they're doing."</p>
+      <div class="testi-author-row">
+        <div class="t-av" style="background:#7B61FF;">KS</div>
+        <div class="t-av-info"><h4>Klaus Schneider</h4><p>CMO, TechVault GmbH — Berlin, Germany</p></div>
+      </div>
+    </div>
+
+    <div class="testi-item fade-up stagger-1" data-service="video">
+      <div class="testi-top">
+        <div class="testi-country"><span class="testi-country-flag">🇺🇸</span> USA</div>
+        <span class="testi-service">Video</span>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"We send StackFlow raw footage every week and get back polished, engaging reels. Our TikTok engagement has tripled. The turnaround is always fast and the quality is consistently excellent."</p>
+      <div class="testi-author-row">
+        <div class="t-av" style="background:#D85A30;">AJ</div>
+        <div class="t-av-info"><h4>Alexis Johnson</h4><p>Brand Manager, UrbanFit — Los Angeles, USA</p></div>
+      </div>
+    </div>
+
+    <div class="testi-item fade-up stagger-2" data-service="web">
+      <div class="testi-top">
+        <div class="testi-country"><span class="testi-country-flag">🇸🇦</span> Saudi Arabia</div>
+        <span class="testi-service">Web Dev</span>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"StackFlow built a bilingual Arabic-English website for our consultancy firm. They were patient, detail-oriented, and delivered something we're proud to send to our enterprise clients."</p>
+      <div class="testi-author-row">
+        <div class="t-av" style="background:#1D9E75;">NA</div>
+        <div class="t-av-info"><h4>Nasser Al-Ghamdi</h4><p>Managing Director, AlGhamdi Consulting — Riyadh, KSA</p></div>
+      </div>
+    </div>
+
+    <div class="testi-item fade-up stagger-3" data-service="shopify">
+      <div class="testi-top">
+        <div class="testi-country"><span class="testi-country-flag">🇨🇦</span> Canada</div>
+        <span class="testi-service">Shopify</span>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"I was skeptical working with a remote agency but StackFlow completely changed my mind. Clear communication, fast delivery, and the Shopify store they built is exactly what I envisioned — actually better."</p>
+      <div class="testi-author-row">
+        <div class="t-av" style="background:#534AB7;">RP</div>
+        <div class="t-av-info"><h4>Ryan Patel</h4><p>Founder, PureGrounds Coffee — Vancouver, Canada</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="shared.js"></script>
+<script>
+  renderNav('Clients');
+  renderFooter();
+
+  function filterTestis(service, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.testi-item').forEach(item => {
+      item.style.display = (service === 'all' || item.dataset.service === service) ? 'block' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
